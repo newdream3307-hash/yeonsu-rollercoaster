@@ -127,6 +127,14 @@ h2 .cnt{font-family:'Pretendard',sans-serif; font-size:13px; font-weight:800; co
   color:var(--accent); font-weight:800; font-size:14px;
 }
 .study-divider::before,.study-divider::after{content:""; flex:1; border-top:2px dashed var(--blueprint); opacity:.5}
+.study-break{margin:2px 0; border-top:2px dashed var(--blueprint); opacity:.55}
+.task .tlabel .tbadge{display:inline-block; font-size:11.5px; font-weight:800; line-height:1.25; border-radius:8px; padding:2px 7px; margin-right:6px; vertical-align:1.5px; white-space:nowrap}
+.task .tlabel .tbadge.am{background:#ffe4a1; color:#7a4e00}
+.task .tlabel .tbadge.pm{background:#d9e4ff; color:#1d3f9e}
+@media (prefers-color-scheme: dark){
+  .task .tlabel .tbadge.am{background:#5c4410; color:#ffe08a}
+  .task .tlabel .tbadge.pm{background:#233a6e; color:#c3d5ff}
+}
 .hint{color:var(--muted); font-size:12.5px; margin:8px 2px 0}
 /* gallery */
 #gallery{margin-top:20px; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:12px 14px; box-shadow:var(--shadow)}
@@ -217,7 +225,7 @@ footer{color:var(--muted); font-size:11.5px; text-align:center; padding:18px 0 6
         <button id="eAdd">＋ 항목 추가</button>
         <button id="eReset">↺ 이 탭 기본값으로</button>
       </div>
-      <p class="ehint">변경하면 자동 저장돼요. 그림 칸에는 이모지를 넣을 수 있어요(비우면 기본 그림). 공부 카드는 "양치질하기" 앞에 붙어요.</p>
+      <p class="ehint">변경하면 자동 저장돼요. 그림 칸에는 이모지를 넣을 수 있어요(비우면 기본 그림). 이름 맨 앞에 [오전]·[오후]처럼 대괄호를 붙이면 색 배지로 보여요. 공부 카드는 "양치질하기" 앞에 붙어요.</p>
     </div>
   </div>
 
@@ -228,7 +236,7 @@ footer{color:var(--muted); font-size:11.5px; text-align:center; padding:18px 0 6
 <script>
 'use strict';
 /*==LOGIC-BEGIN==*/
-var CFG = {"kid": "연수", "themeName": "무지개", "study": {"1": [{"id": "s1_0", "icon": "phonics", "label": "월팸 20분"}, {"id": "s1_1", "icon": "hangul", "label": "한글 공부"}, {"id": "s1_2", "icon": "ort", "label": "ORT 원서 읽기"}], "3": [{"id": "s3_0", "icon": "phonics", "label": "월팸 20분"}, {"id": "s3_1", "icon": "hangul", "label": "한글 공부"}, {"id": "s3_2", "icon": "ort", "label": "ORT 원서 읽기"}], "5": [{"id": "s5_0", "icon": "phonics", "label": "월팸 20분"}, {"id": "s5_1", "icon": "hangul", "label": "한글 공부"}, {"id": "s5_2", "icon": "ort", "label": "ORT 원서 읽기"}], "2": [{"id": "s2_0", "icon": "orda", "label": "오르다 사랑·창의"}, {"id": "s2_1", "icon": "hangul", "label": "한글 공부"}, {"id": "s2_2", "icon": "worksheet", "label": "ORT 워크시트"}, {"id": "s2_3", "icon": "duo", "label": "듀오링고 2~3레슨"}], "4": [{"id": "s4_0", "icon": "orda", "label": "오르다 사랑·창의"}, {"id": "s4_1", "icon": "hangul", "label": "한글 공부"}, {"id": "s4_2", "icon": "worksheet", "label": "ORT 워크시트"}, {"id": "s4_3", "icon": "duo", "label": "듀오링고 2~3레슨"}], "6": [{"id": "s6_0", "icon": "worksheet", "label": "ORT 3세트 워크시트"}, {"id": "s6_1", "icon": "orda", "label": "오르다 자유 놀이"}, {"id": "s6_2", "icon": "tablet", "label": "패드 15~20분"}], "0": [{"id": "s0_0", "icon": "tablet", "label": "낮 패드 15~20분"}]}, "defaults": {"morning": [{"id": "m1", "icon": "sun", "label": "일어나서 웃으며 인사하기"}, {"id": "m2", "icon": "rice", "label": "아침 밥 먹기"}, {"id": "m3", "icon": "wash", "label": "스스로 샤워·양치하기"}, {"id": "m4", "icon": "lotion", "label": "바디로션 바르기"}, {"id": "m5", "icon": "shirt", "label": "스스로 옷 입기"}, {"id": "m6", "icon": "backpack", "label": "책가방 정리하기"}], "afternoon": [{"id": "a1", "icon": "dinner", "label": "저녁 밥 먹기"}, {"id": "a2", "icon": "shower", "label": "샤워하기"}, {"id": "a3", "icon": "tooth", "label": "양치질하기"}, {"id": "a4", "icon": "play", "label": "자유놀이"}, {"id": "a5", "icon": "book", "label": "잠자리 독서하기"}, {"id": "a6", "icon": "sleep", "label": "불 끄고 스스로 자기"}]}, "colors": {"rail": ["#ff4d5a", "#ff922b", "#ffcc1a", "#2ecc71", "#2f87ff", "#4c5fe0", "#9b59e6"], "station": ["#c98b53", "#87572d"], "roof": ["#ff6b6b", "#c94a4a"], "flag": ["#ff4d5a", "#a81f2c"]}, "flourish": "rainbow"};
+var CFG = {"kid": "연수", "themeName": "무지개", "study": {"1": [{"id": "s1_0", "icon": "ort", "label": "ORT 사이트워드·책 읽기"}, {"id": "s1_1", "icon": "mathwb", "label": "수학 워크북"}, {"id": "s1_2", "icon": "duo", "label": "보상: 듀오링고"}], "2": [{"id": "s2_0", "icon": "worksheet", "label": "ORT 워크북"}, {"id": "s2_1", "icon": "hanja", "label": "한자 쓰기"}, {"id": "s2_2", "icon": "duo", "label": "보상: 듀오링고"}], "3": [{"id": "s3_0", "icon": "ort", "label": "ORT 사이트워드·책 읽기"}, {"id": "s3_1", "icon": "phonics", "label": "월팸"}, {"id": "s3_2", "icon": "duo", "label": "보상: 듀오링고"}], "4": [{"id": "s4_0", "icon": "mathwb", "label": "수학 워크북"}, {"id": "s4_1", "icon": "hanja", "label": "한자 쓰기"}, {"id": "s4_2", "icon": "duo", "label": "보상: 듀오링고"}], "5": [{"id": "s5_0", "icon": "ort", "label": "ORT 사이트워드·책 읽기"}, {"id": "s5_1", "icon": "worksheet", "label": "ORT 워크북"}, {"id": "s5_2", "icon": "duo", "label": "보상: 듀오링고"}], "6": [{"id": "s6_0", "icon": "ort", "label": "ORT 사이트워드·책 읽기"}, {"id": "s6_1", "icon": "worksheet", "label": "ORT 워크북"}, {"id": "s6_2", "icon": "duo", "label": "보상: 듀오링고"}], "0": [{"id": "s0_0", "icon": "orda", "label": "[오전] 오르다 보드게임·워크시트"}, {"id": "s0_1", "icon": "hanja", "label": "[오전] 한자 쓰기"}, {"id": "s0_2", "icon": "mathwb", "label": "[오후] 수학 워크북"}, {"id": "s0_3", "icon": "phonics", "label": "[오후] 월팸"}, {"id": "s0_4", "icon": "duo", "label": "[오후·보상] 듀오링고"}]}, "defaults": {"morning": [{"id": "m1", "icon": "sun", "label": "일어나서 웃으며 인사하기"}, {"id": "m2", "icon": "rice", "label": "아침 밥 먹기"}, {"id": "m3", "icon": "wash", "label": "스스로 샤워·양치하기"}, {"id": "m4", "icon": "lotion", "label": "바디로션 바르기"}, {"id": "m5", "icon": "shirt", "label": "스스로 옷 입기"}, {"id": "m6", "icon": "backpack", "label": "책가방 정리하기"}], "afternoon": [{"id": "a1", "icon": "dinner", "label": "저녁 밥 먹기"}, {"id": "a2", "icon": "shower", "label": "샤워하기"}, {"id": "a3", "icon": "tooth", "label": "양치질하기"}, {"id": "a4", "icon": "play", "label": "자유놀이"}, {"id": "a5", "icon": "book", "label": "잠자리 독서하기"}, {"id": "a6", "icon": "sleep", "label": "불 끄고 스스로 자기"}]}, "colors": {"rail": ["#ff4d5a", "#ff922b", "#ffcc1a", "#2ecc71", "#2f87ff", "#4c5fe0", "#9b59e6"], "station": ["#c98b53", "#87572d"], "roof": ["#ff6b6b", "#c94a4a"], "flag": ["#ff4d5a", "#a81f2c"]}, "flourish": "rainbow"};
 
 var WK = ['일','월','화','수','목','금','토'];
 function pad2(n){ return (n<10?'0':'')+n; }
@@ -291,7 +299,8 @@ function getList(store, key, fallback){
       if(a && typeof a.length === 'number') return a;
     }catch(e){}
   }
-  return fallback.slice();
+  /* deep copy so edits never mutate CFG defaults (reset to defaults must restore them) */
+  return JSON.parse(JSON.stringify(fallback));
 }
 function todayItems(store, dow){
   var morning = getList(store, 'custom:morning', CFG.defaults.morning);
@@ -432,6 +441,21 @@ var ICONS = {
     +'<rect x="36" y="20" width="20" height="20" rx="4" fill="#5fb0e8" stroke="#3e7fae" stroke-width="2.2"/>'
     +'<text x="46" y="36" font-size="15" font-weight="900" text-anchor="middle" fill="#fff" font-family="sans-serif">2</text>'
     +'<circle cx="16" cy="52" r="3" fill="#e05252"/><circle cx="27" cy="52" r="3" fill="#57b85e"/><circle cx="38" cy="52" r="3" fill="#f0b429"/><circle cx="49" cy="52" r="3" fill="#5fb0e8"/>'),
+  hanja: svgWrap('<rect x="9" y="8" width="40" height="48" rx="7" fill="#fff6ee" stroke="#d9553c" stroke-width="2.6"/>'
+    +'<path d="M29 11 V53 M12 32 H46" stroke="#f3ad9c" stroke-width="1.8" stroke-dasharray="4 3.6" fill="none"/>'
+    +'<text x="29" y="41" font-size="22" font-weight="900" text-anchor="middle" fill="#5a2d1c" font-family="sans-serif">漢</text>'
+    +'<path d="M43 52 L57 36" stroke="#8a5a30" stroke-width="4" stroke-linecap="round"/>'
+    +'<path d="M57 36 L61 30" stroke="#3b2a22" stroke-width="4.6" stroke-linecap="round"/>'),
+  mathwb: svgWrap('<rect x="10" y="8" width="36" height="46" rx="5" fill="#4a9be8" stroke="#2b6cb0" stroke-width="2.4"/>'
+    +'<rect x="10" y="8" width="9" height="46" rx="4" fill="#2b6cb0"/>'
+    +'<rect x="24" y="14" width="18" height="17" rx="3.5" fill="#ffffff" stroke="#cfe3fa" stroke-width="1.6"/>'
+    +'<text x="33" y="27" font-size="15" font-weight="900" text-anchor="middle" fill="#2b6cb0" font-family="sans-serif">+</text>'
+    +'<g stroke="#d7e9fc" stroke-width="2.4" stroke-linecap="round"><line x1="25" y1="39" x2="40" y2="39"/><line x1="25" y1="46" x2="36" y2="46"/></g>'
+    +'<path d="M40 52 L56 36 L60 40 L44 56 L38 58 Z" fill="#f0b429" stroke="#c98f14" stroke-width="1.8"/>'
+    +'<path d="M38 58 L40 52 L44 56 Z" fill="#6e4c31"/>'),
+  sojunghangeul: svgWrap('<rect x="8" y="8" width="48" height="48" rx="14" fill="#ffe1ee" stroke="#e8588f" stroke-width="2.6"/>'
+    +'<text x="29" y="42" font-size="24" font-weight="900" text-anchor="middle" fill="#c2255c" font-family="sans-serif">가</text>'
+    +'<path d="M50 20.5 C49.2 19.8 44.4 17 44.4 14.2 C44.4 11.6 47.6 10.8 50 13.6 C52.4 10.8 55.6 11.6 55.6 14.2 C55.6 17 50.8 19.8 50 20.5 Z" fill="#ff6b9a" stroke="#c2255c" stroke-width="1.3" stroke-linejoin="round"/>'),
   brick: svgWrap('<rect x="10" y="24" width="44" height="22" rx="4" fill="#5fb0e8" stroke="#3e7fae" stroke-width="2.4"/>'
     +'<circle cx="21" cy="24" r="4.6" fill="#8fd0f2" stroke="#3e7fae" stroke-width="2"/>'
     +'<circle cx="32" cy="24" r="4.6" fill="#8fd0f2" stroke="#3e7fae" stroke-width="2"/>'
@@ -704,11 +728,19 @@ function inCurrentWeek(entry, today){
 }
 
 /* ---------------- render ---------------- */
+function splitTag(label){
+  var m = /^\[([^\]]+)\]\s*([\s\S]*)$/.exec(String(label == null ? '' : label));
+  return m ? {tag:m[1], body:m[2]} : null;
+}
 function taskCard(item, done, enabled){
+  var tg = splitTag(item.label);
+  var labelHTML = tg
+    ? '<span class="tbadge '+(tg.tag.indexOf('오전') === 0 ? 'am' : 'pm')+'">'+esc(tg.tag)+'</span>'+esc(tg.body)
+    : esc(item.label);
   return '<button class="task'+(done?' done':'')+'" data-id="'+esc(item.id)+'" '+(enabled?'':'disabled')+''
     + ' aria-pressed="'+(done?'true':'false')+'">'
     + '<span class="ticon">'+iconHTML(item)+'</span>'
-    + '<span class="tlabel">'+esc(item.label)+'</span>'
+    + '<span class="tlabel">'+labelHTML+'</span>'
     + '<span class="tick"><span class="tickmark">✓</span></span>'
     + '</button>';
 }
@@ -727,7 +759,15 @@ function renderTasks(){
   for(i=0;i<data.pre.length;i++){ var d2 = checks.indexOf(data.pre[i].id) >= 0; if(d2) doneA++; ah += taskCard(data.pre[i], d2, enabled); }
   if(data.study.length){
     ah += '<div class="study-divider">📚 공부 루틴</div>';
-    for(i=0;i<data.study.length;i++){ var d3 = checks.indexOf(data.study[i].id) >= 0; if(d3) doneA++; ah += taskCard(data.study[i], d3, enabled); }
+    var lastPart = '';
+    for(i=0;i<data.study.length;i++){
+      var stItem = data.study[i];
+      var stTag = splitTag(stItem.label);
+      var stPart = stTag ? (stTag.tag.indexOf('오전') === 0 ? 'am' : 'pm') : '';
+      if(stPart && lastPart && stPart !== lastPart) ah += '<div class="study-break" aria-hidden="true"></div>';
+      if(stPart) lastPart = stPart;
+      var d3 = checks.indexOf(stItem.id) >= 0; if(d3) doneA++; ah += taskCard(stItem, d3, enabled);
+    }
   }
   for(i=0;i<data.post.length;i++){ var d4 = checks.indexOf(data.post[i].id) >= 0; if(d4) doneA++; ah += taskCard(data.post[i], d4, enabled); }
   aEl.innerHTML = ah;
